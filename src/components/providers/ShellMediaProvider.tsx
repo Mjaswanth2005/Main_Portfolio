@@ -24,19 +24,31 @@ const FONT_DEFS = [
   {
     family: "tiktok",
     url: "/fonts/TikTokSans.ttf",
-    descriptors: { weight: "100 900", style: "normal" } as FontFaceDescriptors,
+    descriptors: {
+      weight: "100 900",
+      style: "normal",
+      display: "swap",
+    } as FontFaceDescriptors,
     testFont: "16px tiktok",
   },
   {
     family: "mono",
     url: "/fonts/GeistMono[wght].ttf",
-    descriptors: { weight: "100 900", style: "normal" } as FontFaceDescriptors,
+    descriptors: {
+      weight: "100 900",
+      style: "normal",
+      display: "swap",
+    } as FontFaceDescriptors,
     testFont: "16px mono",
   },
   {
     family: "tronica-mono",
     url: "/fonts/DepartureMono-Regular.otf",
-    descriptors: { weight: "400", style: "normal" } as FontFaceDescriptors,
+    descriptors: {
+      weight: "400",
+      style: "normal",
+      display: "swap",
+    } as FontFaceDescriptors,
     testFont: "16px tronica-mono",
   },
 ];
@@ -143,9 +155,12 @@ export function ShellMediaProvider({
     void ensureFontsLoaded().then(() => {
       if (active) setFontsReady(true);
     });
-    prefetchBgm();
+    const timer = window.setTimeout(() => {
+      if (active) prefetchBgm();
+    }, 2000);
     return () => {
       active = false;
+      window.clearTimeout(timer);
     };
   }, []);
 

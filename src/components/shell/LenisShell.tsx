@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { Lenis as ReactLenis, useLenis } from "lenis/react";
 import { frame } from "motion/react";
 import { bindLenisInstance, scrollController } from "@/lib/scroll-store";
-import { useShellMedia } from "@/components/providers/ShellMediaProvider";
 
 function LenisBinder() {
   const lenis = useLenis();
@@ -136,13 +135,5 @@ export function LenisShell({ children }: { children: React.ReactNode }) {
 }
 
 export function FontsGate({ children }: { children: React.ReactNode }) {
-  const { fontsReady } = useShellMedia();
-  return (
-    <div
-      className={fontsReady ? "" : "invisible pointer-events-none select-none"}
-      aria-hidden={!fontsReady}
-    >
-      {children}
-    </div>
-  );
+  return <div>{children}</div>;
 }

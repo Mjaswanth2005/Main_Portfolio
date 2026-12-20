@@ -483,11 +483,12 @@ function EntryProgressBar({
     >
       <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-l3">
         <div
-          className="absolute inset-y-0 left-0 rounded-full bg-l1"
+          className="absolute inset-y-0 left-0 w-full rounded-full bg-l1"
           style={{
-            width: `${clamped}%`,
-            transition: "width 520ms cubic-bezier(0.22, 1, 0.36, 1)",
-            willChange: "width",
+            transform: `scaleX(${clamped / 100})`,
+            transformOrigin: "left center",
+            transition: "transform 520ms cubic-bezier(0.22, 1, 0.36, 1)",
+            willChange: "transform",
           }}
         />
       </div>

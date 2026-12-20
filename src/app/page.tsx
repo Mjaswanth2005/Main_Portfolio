@@ -2,8 +2,8 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { RefObject } from "react";
+import dynamic from "next/dynamic";
 import { useLenis } from "lenis/react";
-import { Leva } from "leva";
 import { ScrambleText } from "@/components/shell/ScrambleText";
 import { TransitionLink } from "@/components/shell/TransitionLink";
 import { PENDING_SCROLL_ANCHOR_SESSION_KEY } from "@/components/shell/Header";
@@ -12,8 +12,12 @@ import SelectedWork from "@/components/home/SelectedWork";
 import type { DomWorkPlaneTarget } from "@/components/home/SelectedWork";
 import { HyperSpaceSection } from "@/components/home/HyperSpaceSection";
 import { SvgSignature } from "@/components/home/SvgSignature";
-import HomeCanvas from "@/components/home/HomeCanvas";
 import type { DomImageLayer } from "@/components/home/HomeCanvas";
+
+const Leva = dynamic(() => import("leva").then((m) => m.Leva), { ssr: false });
+const HomeCanvas = dynamic(() => import("@/components/home/HomeCanvas"), {
+  ssr: false,
+});
 import { getLenisMetricsSnapshot, scrollController, subscribeLenisMetrics } from "@/lib/scroll-store";
 import { subscribeViewport } from "@/lib/viewport-store";
 import {
@@ -179,6 +183,12 @@ function useSectionPositions(
 
 export default function HomePage() {
   const [workTargets, setWorkTargets] = useState<DomWorkPlaneTarget[]>([]);
+  const [canvasReady, setCanvasReady] = useState(false);
+
+  useEffect(() => {
+    const raf = window.requestAnimationFrame(() => setCanvasReady(true));
+    return () => window.cancelAnimationFrame(raf);
+  }, []);
   const bannerRef = useRef<HTMLDivElement | null>(null);
   const aboutRef = useRef<HTMLDivElement | null>(null);
   const hyperRef = useRef<HTMLDivElement | null>(null);
@@ -362,10 +372,14 @@ export default function HomePage() {
       <SelectedWork onImagesChange={setWorkTargets} />
       <HyperSpaceSection sectionRef={hyperRef} hyperSection={hyperSection} />
       <Footer ref={footerRef} />
-      <Leva hidden collapsed={false} />
-      <div className="top-0 left-0 -z-1 fixed w-full h-dvh lg:h-screen">
-        <HomeCanvas sectionPosition={sectionPosition} domImages={domImages} />
-      </div>
+      {canvasReady ? (
+        <>
+          <Leva hidden collapsed={false} />
+          <div className="top-0 left-0 -z-1 fixed w-full h-dvh lg:h-screen">
+            <HomeCanvas sectionPosition={sectionPosition} domImages={domImages} />
+          </div>
+        </>
+      ) : null}
     </>
   );
 }
