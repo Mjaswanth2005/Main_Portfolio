@@ -9,7 +9,6 @@ export const CONTACT_SECTION_ID = "contact";
 const SOCIAL_LINKS = [
   { href: "https://www.linkedin.com/in/m-jaswanth", label: "LinkedIn" },
   { href: "https://github.com/Mjaswanth2005", label: "GitHub" },
-  { href: "tel:+918825483068", label: "+91 8825483068" },
 ];
 
 export const Footer = forwardRef<HTMLElement>(function Footer(_, ref) {
