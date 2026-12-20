@@ -8,6 +8,8 @@ import { FullscreenTransitionProvider } from "@/components/providers/FullscreenT
 import { FontsGate, LenisShell } from "@/components/shell/LenisShell";
 import Header from "@/components/shell/Header";
 import FullscreenDotTransition from "@/components/shell/FullscreenDotTransition";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   title: "JASWANTH©2026",
@@ -41,6 +43,8 @@ export default function RootLayout({
             </PointerProvider>
           </ShellMediaProvider>
         </ThemeModeProvider>
+        <SpeedInsights />
+        <Analytics />
       </body>
     </html>
   );
