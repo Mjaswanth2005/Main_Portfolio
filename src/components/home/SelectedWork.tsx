@@ -42,35 +42,38 @@ export default function SelectedWork({
   const gridRef = useRef<HTMLDivElement | null>(null);
   const isAllowed = usePasscodeAccessLookup();
 
-  const visibleItems = useMemo(
+  const allItems = useMemo(
+    () => WORK_ITEMS.filter((w) => !w.passcodeProtected || isAllowed(w.href)),
+    [isAllowed]
+  );
+
+  const visibleCount = useMemo(
     () =>
-      WORK_ITEMS.filter(
-        (w) =>
-          (!w.passcodeProtected || isAllowed(w.href)) &&
-          (activeFilter === "all" || w.category === activeFilter)
-      ),
-    [isAllowed, activeFilter]
+      activeFilter === "all"
+        ? allItems.length
+        : allItems.filter((w) => w.category === activeFilter).length,
+    [allItems, activeFilter]
   );
 
   const refsMap = useMemo(() => {
-    return visibleItems.reduce<Record<string, RefObject<HTMLDivElement | null>>>(
+    return allItems.reduce<Record<string, RefObject<HTMLDivElement | null>>>(
       (acc, item) => {
         acc[item.href] = createRef<HTMLDivElement | null>();
         return acc;
       },
       {}
     );
-  }, [visibleItems]);
+  }, [allItems]);
 
   const targets = useMemo<DomWorkPlaneTarget[]>(
     () =>
-      visibleItems.map((item) => ({
+      allItems.map((item) => ({
         href: item.href,
         imageUrl: item.imageUrl,
         hoverImageUrl: item.hoverImageUrl,
         targetRef: refsMap[item.href],
       })),
-    [visibleItems, refsMap]
+    [allItems, refsMap]
   );
 
   useEffect(() => {
@@ -101,7 +104,7 @@ export default function SelectedWork({
       );
     };
 
-    const imgs = visibleItems.map((item) => {
+    const imgs = allItems.map((item) => {
       const img = new window.Image();
       img.decoding = "async";
       img.onload = () => setAspect(item.imageUrl, img.naturalWidth, img.naturalHeight);
@@ -116,17 +119,17 @@ export default function SelectedWork({
       cancelled = true;
       for (const img of imgs) img.onload = null;
     };
-  }, [visibleItems]);
+  }, [allItems]);
 
   return (
     <section
       id={SELECTED_WORK_SECTION_ID}
-      className="px-4 lg:px-14 py-18 lg:py-24 w-full"
+      className="scroll-mt-24 px-4 lg:px-14 py-18 lg:py-24 w-full"
     >
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 lg:mb-14 pb-4 border-b border-line px-2">
         <div className="space-y-1">
           <p className="font-mono-2 text-xs text-l2 uppercase tracking-wider">
-            Selected Work &amp; Case Studies ({visibleItems.length})
+            Selected Work &amp; Case Studies ({visibleCount})
           </p>
           <h2
             className="font-bold text-2xl lg:text-4xl text-l1 uppercase tracking-tight"
@@ -168,7 +171,9 @@ export default function SelectedWork({
         className="grid grid-cols-12 w-full"
         style={{ rowGap: `${rowGap}px` }}
       >
-        {visibleItems.map((item) => {
+        {allItems.map((item) => {
+          const isHidden =
+            activeFilter !== "all" && item.category !== activeFilter;
           const external =
             item.href.startsWith("http://") || item.href.startsWith("https://");
           const cardClass = "group block space-y-3 p-2";
@@ -227,7 +232,11 @@ export default function SelectedWork({
           );
 
           return (
-            <article key={item.href} className={item.gridClass}>
+            <article
+              key={item.href}
+              className={`${item.gridClass}${isHidden ? " hidden" : ""}`}
+              aria-hidden={isHidden}
+            >
               {external ? (
                 <a
                   href={item.href}

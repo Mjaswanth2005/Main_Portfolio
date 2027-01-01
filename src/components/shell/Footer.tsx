@@ -103,7 +103,7 @@ export const Footer = forwardRef<HTMLElement>(function Footer(_, ref) {
             <button
               type="button"
               onClick={() => scrollController.lenisScrollTo(0)}
-              className="p-2 text-xs uppercase text-l2 hover:text-l1 transition-colors cursor-pointer pointer-events-auto"
+              className="px-2 py-1 border border-line hover:border-l1 text-xs uppercase text-l1 transition-colors cursor-pointer pointer-events-auto"
             >
               Top ↑
             </button>

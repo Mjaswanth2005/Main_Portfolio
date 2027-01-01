@@ -173,7 +173,11 @@ export default function Header() {
       <header
         className={`z-50 fixed inset-0 flex flex-col justify-between font-mono-2 pointer-events-none ${HYPERSPACE_TRANSITION_CLASS} ${isHyperspace ? "text-white" : "text-l1"}`}
       >
-        <div className="flex justify-between items-center px-4 lg:px-14 py-4 lg:py-7 text-base">
+        <div
+          className={`flex justify-between items-center px-4 lg:px-14 py-4 lg:py-7 text-base transition-colors duration-300 ${
+            isHyperspace || menuOpen ? "" : "bg-b1/75 backdrop-blur-md"
+          }`}
+        >
           <TransitionLink
             dotted
             dottedTone={menuOpen ? "default" : isHyperspace ? "white" : "default"}

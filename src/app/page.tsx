@@ -329,14 +329,14 @@ export default function HomePage() {
           />
         </div>
 
-        <div
+        <h1
           className="flex flex-col self-end order-1 lg:order-2 col-span-12 px-2 font-bold text-[7.2svw] lg:text-[6svw] 2xl:text-[5svw] xl:text-[5.6svw] uppercase leading-none"
           style={{ fontVariationSettings: '"wdth" 120' }}
         >
           <ScrambleText text="I engineer" startDelayMs={300} />
           <ScrambleText text="cloud systems" startDelayMs={500} />
           <ScrambleText text="& agentic AI" startDelayMs={700} />
-        </div>
+        </h1>
       </div>
 
       <div className="grid grid-cols-12 px-4 lg:px-14 py-18 lg:py-24 lg:pb-28 w-full">
@@ -387,7 +387,7 @@ export default function HomePage() {
 
           <div className="w-full px-2 pt-2 space-y-6">
             <div className="flex flex-wrap items-center gap-2 font-mono-2 text-xs uppercase">
-              <span className="px-2.5 py-1 bg-selection text-black">
+              <span className="px-2.5 py-1 border border-l2/40 bg-be/70 text-l1">
                 3× AWS Certified
               </span>
               <span className="px-2.5 py-1 border border-line text-l2">
