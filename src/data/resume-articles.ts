@@ -20,39 +20,6 @@ function figure(src: string, alt: string, caption?: string): string {
 }
 
 export const RESUME_ARTICLES: Record<string, ArticleData> = {
-  cloudsenate: {
-    slug: "cloudsenate",
-    title: "CloudSenate",
-    updated: "May 31, 2026",
-    toc: [
-      { href: "#overview", id: "overview", title: "Overview", paddingLeft: 8 },
-      { href: "#multi-agent", id: "multi-agent", title: "Multi-Agent Evaluation", paddingLeft: 8 },
-      { href: "#provisioning", id: "provisioning", title: "Verifiable Provisioning", paddingLeft: 8 },
-      { href: "#gitops", id: "gitops", title: "Self-Healing GitOps", paddingLeft: 8 },
-    ],
-    bodyHtml: `<header class="pt-[10vh]">
-  <h1 class="font-bold text-3xl! text-l1 lg:text-5xl! leading-tight tracking-tight" style="font-variation-settings:&quot;wdth&quot; 120">CloudSenate: AI-Powered Multi-Cloud Architecture Platform</h1>
-  <p class="mt-1 tabular-nums text-l2! text-sm! lg:text-base! leading-relaxed">2026</p>
-  <div class="mt-2 border-line border-b"></div>
-  <p class="pt-3 text-l2! text-sm! lg:text-base! leading-relaxed">Python · AWS · Terraform · Argo CD · k3s · Prometheus · Grafana</p>
-</header>
-${figure("/work/cloudsenate01.png", "CloudSenate Architecture Overview", "Click to inspect with WASM OKLCH backdrop")}
-${h2("overview", "Overview")}
-<p>CloudSenate is an AI-powered multi-cloud architecture evaluation and GitOps delivery platform built to replace guesswork in infrastructure planning with repeatable, cryptographically auditable decisions.</p>
-${h2("multi-agent", "Multi-Agent Evaluation")}
-<ul>
-  <li>Architected a multi-agent system utilizing <strong>four specialized analytical modules</strong>—cost, security, reliability, and carbon footprint—to output weighted infrastructure recommendations.</li>
-</ul>
-${h2("provisioning", "Verifiable Provisioning")}
-<ul>
-  <li>Engineered an automated provisioning workflow combining <code>Terraform</code> execution previews, manual approval gates, and <code>SHA-256</code> cryptographic logging for verifiable decision tracking.</li>
-</ul>
-${h2("gitops", "Self-Healing GitOps")}
-<ul>
-  <li>Constructed a GitOps self-healing infrastructure featuring <code>k3s</code>, <code>Argo CD</code>, and <code>Grafana</code> monitoring paired with automated remediation runbooks and fault injection tests.</li>
-</ul>`,
-  },
-
   "ai-pm-platform": {
     slug: "ai-pm-platform",
     title: "AI-Native Product Management Platform",
@@ -175,35 +142,6 @@ ${h2("nlp-pipeline", "Parsing & Summarization")}
 ${h2("evaluation", "Evaluation & API")}
 <ul>
   <li>Built a <code>Flask</code> service that flags vague or ambiguous terms across extracted clauses, evaluated at <strong>85% precision</strong>.</li>
-</ul>`,
-  },
-
-  aagu: {
-    slug: "aagu",
-    title: "Aagu: Voice-First Scam Checker",
-    updated: "Jun 15, 2026",
-    toc: [
-      { href: "#overview", id: "overview", title: "Overview", paddingLeft: 8 },
-      { href: "#multilingual", id: "multilingual", title: "Multilingual FastAPI Triage", paddingLeft: 8 },
-      { href: "#guardrails", id: "guardrails", title: "Designed for Failure", paddingLeft: 8 },
-    ],
-    bodyHtml: `<header class="pt-[10vh]">
-  <h1 class="font-bold text-3xl! text-l1 lg:text-5xl! leading-tight tracking-tight" style="font-variation-settings:&quot;wdth&quot; 120">Aagu: Voice-First Scam Checker (Hackathon Build)</h1>
-  <p class="mt-1 tabular-nums text-l2! text-sm! lg:text-base! leading-relaxed">In Progress · 2026</p>
-  <div class="mt-2 border-line border-b"></div>
-  <p class="pt-3 text-l2! text-sm! lg:text-base! leading-relaxed">Python · FastAPI · LLM · Hindi / Tamil / English Speech</p>
-</header>
-${figure("/work/aagu01.png", "Aagu Voice-First Scam Checker", "Fail-safe fraud triage across Indian languages")}
-${h2("overview", "Overview")}
-<p>A voice-first web application designed specifically for senior citizens in India to verify suspicious phone calls and messages safely.</p>
-${h2("multilingual", "Multilingual FastAPI Triage")}
-<ul>
-  <li>Supports spoken input in <strong>Hindi, Tamil, English, or code-mixed speech</strong> without forcing complex text entry.</li>
-  <li>A <code>FastAPI</code> backend classifies each case with an LLM prompted against curated scam-script reference examples and returns a clear <strong>red / amber / green</strong> verdict.</li>
-</ul>
-${h2("guardrails", "Designed for Failure")}
-<ul>
-  <li>Strict uncertainty handling: low-confidence transcripts are never forcibly classified, with explicit graceful fallbacks for background noise, silence, and API failures.</li>
 </ul>`,
   },
 

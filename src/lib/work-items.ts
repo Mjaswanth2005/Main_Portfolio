@@ -16,16 +16,6 @@ export const PASSCODE_SLOT_COUNT = 4;
 
 export const WORK_ITEMS: WorkItem[] = [
   {
-    name: "CloudSenate",
-    imageUrl: "/work/cloudsenate01.png",
-    hoverImageUrl: "/work/cloudsenate02.png",
-    href: "/cloudsenate",
-    year: "2026",
-    type: "post",
-    gridClass: "col-span-12 lg:col-span-8 lg:col-start-5",
-    codingProject: true,
-  },
-  {
     name: "AI-Native PM Platform",
     imageUrl: "/work/aipm01.png",
     hoverImageUrl: "/work/aipm02.png",
@@ -65,17 +55,6 @@ export const WORK_ITEMS: WorkItem[] = [
     type: "post",
     gridClass:
       "col-span-6 lg:col-start-5 lg:col-span-4 xl:col-start-6 xl:col-span-3",
-    codingProject: true,
-  },
-  {
-    name: "Aagu Scam Checker",
-    imageUrl: "/work/aagu01.png",
-    hoverImageUrl: "/work/aagu02.png",
-    href: "/aagu",
-    year: "In Progress",
-    type: "post",
-    gridClass:
-      "col-span-6 lg:col-start-9 lg:col-span-4 xl:col-start-10 xl:col-span-3",
     codingProject: true,
   },
   {
