@@ -199,6 +199,7 @@ ${h2("publication", "IEEE IC3ET 2026 Paper")}
 <p>“Real-Time Queue Optimizing Using DELO-Based Object Detection and Predictive Analytics,” IC3ET 2026, IEEE Conference Record 64989, Vidyavardhini’s College of Engineering and Technology, Vasai.</p>
 ${h2("robotics", "Robotics Challenge 2026 — 2nd Place")}
 <p>Secured <strong>2nd Place</strong> at <em>Robotics Challenge 2026 – Intelligent Single-Object Pick &amp; Place</em> (SRMIST Dept. of Mechanical Engineering, 13 Nov 2026) as part of a 7-member team building an autonomous/semi-autonomous robotic system integrating object detection, sensors, control systems, and mechanical design.</p>
+${figure("/work/robotics-certificate.jpg", "Robotics Challenge 2026 Certificate of Appreciation", "2nd Place — Intelligent Single-Object Pick & Place, SRMIST (13 Nov 2026)")}
 ${h2("competitive", "Inter-College Coding")}
 <p>Regular inter-college coding competitor placing consistently in algorithm and systems categories focused on optimization under tight resource constraints.</p>`,
   },
