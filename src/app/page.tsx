@@ -419,8 +419,8 @@ export default function HomePage() {
                   02 / Agentic AI &amp; MCP
                 </div>
                 <p className="text-l1 leading-relaxed">
-                  Claude API, LangGraph, CrewAI, RAG, Streamable HTTP MCP
-                  Servers (/mcp), code-enforced guardrails &amp; AI evals.
+                  Claude API, LangGraph, CrewAI, RAG, HTTP MCP Servers (/mcp),
+                  code-enforced guardrails &amp; AI evals.
                 </p>
               </div>
               <div className="p-4 border border-line bg-be/40 space-y-2">
@@ -428,8 +428,8 @@ export default function HomePage() {
                   03 / Data &amp; ML Systems
                 </div>
                 <p className="text-l1 leading-relaxed">
-                  Python, SQL, FastAPI, PostgreSQL/Supabase, PyTorch, OpenCV,
-                  YOLO &amp; predictive analytics pipelines.
+                  Python, SQL, FastAPI, Supabase, PyTorch, OpenCV, YOLO &amp;
+                  predictive analytics pipelines.
                 </p>
               </div>
             </div>
