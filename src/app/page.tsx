@@ -186,8 +186,26 @@ export default function HomePage() {
   const [canvasReady, setCanvasReady] = useState(false);
 
   useEffect(() => {
-    const raf = window.requestAnimationFrame(() => setCanvasReady(true));
-    return () => window.cancelAnimationFrame(raf);
+    let cancelled = false;
+    const activate = () => {
+      if (!cancelled) setCanvasReady(true);
+    };
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof w.requestIdleCallback === "function") {
+      const id = w.requestIdleCallback(activate, { timeout: 650 });
+      return () => {
+        cancelled = true;
+        w.cancelIdleCallback?.(id);
+      };
+    }
+    const timer = window.setTimeout(activate, 350);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
   }, []);
   const bannerRef = useRef<HTMLDivElement | null>(null);
   const aboutRef = useRef<HTMLDivElement | null>(null);
@@ -306,8 +324,8 @@ export default function HomePage() {
           <ScrambleText
             className="col-span-12 lg:col-span-6 xl:col-span-4 lg:col-start-7 xl:col-start-9 mt-auto lg:mt-0 p-2"
             text="I'm M Jaswanth, a B.Tech CSE (Cloud Computing) student at SRMIST Chennai (CGPA 8.2). Building AWS infrastructure, DevSecOps pipelines, data pipelines & LLM workflows."
-            startDelayMs={300}
-            letterDelayMs={10}
+            startDelayMs={0}
+            letterDelayMs={6}
           />
         </div>
 
@@ -366,6 +384,81 @@ export default function HomePage() {
               .
             </span>
           </p>
+
+          <div className="w-full px-2 pt-2 space-y-6">
+            <div className="flex flex-wrap items-center gap-2 font-mono-2 text-xs uppercase">
+              <span className="px-2.5 py-1 bg-selection text-black">
+                3× AWS Certified
+              </span>
+              <span className="px-2.5 py-1 border border-line text-l2">
+                IEEE IC3ET 2026
+              </span>
+              <span className="px-2.5 py-1 border border-line text-l2">
+                31+ GitHub Repos
+              </span>
+              <span className="px-2.5 py-1 border border-line text-l2">
+                55★ Telco_customer
+              </span>
+              <span className="px-2.5 py-1 border border-line text-l2">
+                SRMIST CSE &apos;27 · 8.2 CGPA
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 w-full font-mono text-xs lg:text-sm">
+              <div className="p-4 border border-line bg-be/40 space-y-2">
+                <div className="font-mono-2 text-[11px] text-l2 uppercase">
+                  01 / Cloud &amp; DevSecOps
+                </div>
+                <p className="text-l1 leading-relaxed">
+                  AWS (EC2, S3, IAM, RDS, VPC, Lambda), Terraform, Docker, k3s,
+                  Argo CD, GitHub Actions, Prometheus &amp; Grafana.
+                </p>
+              </div>
+              <div className="p-4 border border-line bg-be/40 space-y-2">
+                <div className="font-mono-2 text-[11px] text-l2 uppercase">
+                  02 / Agentic AI &amp; MCP
+                </div>
+                <p className="text-l1 leading-relaxed">
+                  Claude API, LangGraph, CrewAI, RAG, Streamable HTTP MCP
+                  Servers (/mcp), code-enforced guardrails &amp; AI evals.
+                </p>
+              </div>
+              <div className="p-4 border border-line bg-be/40 space-y-2">
+                <div className="font-mono-2 text-[11px] text-l2 uppercase">
+                  03 / Data &amp; ML Systems
+                </div>
+                <p className="text-l1 leading-relaxed">
+                  Python, SQL, FastAPI, PostgreSQL/Supabase, PyTorch, OpenCV,
+                  YOLO &amp; predictive analytics pipelines.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 font-mono-2 text-xs uppercase">
+              <a
+                href="https://github.com/Mjaswanth2005"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 border border-line hover:border-l1 text-l1 transition-colors"
+              >
+                GitHub ↗
+              </a>
+              <a
+                href="https://www.linkedin.com/in/m-jaswanth"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 border border-line hover:border-l1 text-l1 transition-colors"
+              >
+                LinkedIn ↗
+              </a>
+              <TransitionLink
+                href="/credentials"
+                className="px-3 py-1.5 border border-line hover:border-l1 text-l2 hover:text-l1 transition-colors"
+              >
+                Credentials &amp; Stack →
+              </TransitionLink>
+            </div>
+          </div>
         </div>
       </div>
 

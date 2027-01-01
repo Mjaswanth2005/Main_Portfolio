@@ -1,8 +1,9 @@
 "use client";
 
-import { forwardRef } from "react";
+import { forwardRef, useState } from "react";
 import Link from "next/link";
 import { ScrambleText } from "@/components/shell/ScrambleText";
+import { scrollController } from "@/lib/scroll-store";
 
 export const CONTACT_SECTION_ID = "contact";
 
@@ -12,6 +13,14 @@ const SOCIAL_LINKS = [
 ];
 
 export const Footer = forwardRef<HTMLElement>(function Footer(_, ref) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = () => {
+    void navigator.clipboard?.writeText("moodijaswanth@gmail.com").then(() => {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    });
+  };
   return (
     <footer
       id={CONTACT_SECTION_ID}
@@ -59,13 +68,22 @@ export const Footer = forwardRef<HTMLElement>(function Footer(_, ref) {
       </div>
 
       <div className="absolute inset-0 flex flex-col justify-end px-4 lg:px-14 py-18 lg:py-24 font-mono-2 text-sm lg:text-base">
-        <div className="flex lg:flex-row flex-col justify-between w-full">
-          <Link
-            className="block before:absolute relative before:inset-0 p-2 lg:hover:before:border-l1 before:border-2 before:border-transparent active:before:border-l1 before:border-dotted uppercase before:content-[''] before:transition-colors before:duration-200 cursor-pointer pointer-events-auto before:pointer-events-none"
-            href="mailto:moodijaswanth@gmail.com"
-          >
-            <ScrambleText text="moodijaswanth@gmail.com" startDelayMs={300} />
-          </Link>
+        <div className="flex lg:flex-row flex-col justify-between items-start lg:items-center gap-3 w-full">
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              className="block before:absolute relative before:inset-0 p-2 lg:hover:before:border-l1 before:border-2 before:border-transparent active:before:border-l1 before:border-dotted uppercase before:content-[''] before:transition-colors before:duration-200 cursor-pointer pointer-events-auto before:pointer-events-none"
+              href="mailto:moodijaswanth@gmail.com"
+            >
+              <ScrambleText text="moodijaswanth@gmail.com" startDelayMs={300} />
+            </Link>
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="px-2 py-1 border border-line hover:border-l1 text-xs uppercase text-l2 hover:text-l1 transition-colors cursor-pointer pointer-events-auto"
+            >
+              {copied ? "Copied ✓" : "Copy"}
+            </button>
+          </div>
 
           <div className="flex flex-row items-center gap-2 lg:gap-4">
             {SOCIAL_LINKS.map(({ href, label }) => {
@@ -82,6 +100,13 @@ export const Footer = forwardRef<HTMLElement>(function Footer(_, ref) {
                 </Link>
               );
             })}
+            <button
+              type="button"
+              onClick={() => scrollController.lenisScrollTo(0)}
+              className="p-2 text-xs uppercase text-l2 hover:text-l1 transition-colors cursor-pointer pointer-events-auto"
+            >
+              Top ↑
+            </button>
           </div>
         </div>
       </div>
